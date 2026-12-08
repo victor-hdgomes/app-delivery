@@ -1,56 +1,53 @@
-# Welcome to your Expo app 👋
+# Delivery App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Food-delivery mobile UI built with Expo: home feed with promo carousel, search,
+favourite restaurants, trending dishes and restaurant listings.
 
-## Get started
+## Stack
 
-1. Install dependencies
+| Layer | Tech |
+| --- | --- |
+| Runtime | React Native via [Expo](https://expo.dev) |
+| Navigation | Expo Router (file-based) |
+| Styling | NativeWind (Tailwind for React Native) |
+| Language | TypeScript |
+| Data | `json-server` as a mock API |
 
-   ```bash
-   npm install
-   ```
-
-2. Start the fake API server
-
-   ```bash
-   npx json-server db.json
-   ```   
-
-3. Start the app
-
-   ```bash
-    npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Running it
 
 ```bash
-npm run reset-project
+npm install
+npx json-server db.json   # mock API on localhost:3000
+npm start                 # Expo dev server
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Then open it in Expo Go, an Android emulator or an iOS simulator.
 
-## Learn more
+## Structure
 
-To learn more about developing your project with Expo, look at the following resources:
+Each component is a folder that owns its own pieces — markup, `types.ts`,
+`constants.ts`, and nested `components/` for anything used only there:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```
+src/components/
+  Banner/            carousel + BannerImage, with its own mappers
+  FavoritesRestaurants/
+  Header/            + IconButton
+  Restaurants/
+  TrendingFoods/     + FoodItem
+  Search/
+  Section/           shared "title + horizontal list" wrapper
+  index.ts           single import surface
+```
 
-## Join the community
+`Section` is the one abstraction the home screen leans on: every horizontal
+carousel on the feed is the same component with different children, so adding a
+row is a matter of composing, not copy-pasting.
 
-Join our community of developers creating universal apps.
+Styling is Tailwind classes through NativeWind, so the design tokens live in
+`tailwind.config.js` rather than scattered `StyleSheet` objects.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Scope
+
+A UI-focused build against a mock API — there is no checkout, payment or
+real backend behind it.
